@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeadForge AI — Lead &amp; Growth System | Live Demo</title>
+<meta name="description" content="LeadForge AI: quote engine, RAG AI chatbot, lead scoring automation, Python competitor monitoring and SEO in one system. Demoed on fictional NorthPeak Renovations. Built by Muhammad Shahzaib.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><nav class="nav">
+  <div class="brand">LeadForge <span>AI</span></div>
+  <span class="badge"><span class="dot"></span>Live demo · fictional business</span>
+  <div class="spacer"></div>
+  <a href="#system">System</a><a href="#modules">Modules</a><a href="#research">Research</a>
+  <a href="dashboard.html">Dashboard</a><a href="case-study.html">Case Study</a>
+</nav></header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero" style="margin-top:26px">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="reveal in">
+      <div class="eyebrow">AI Lead &amp; Growth System · 4 skills, 1 system</div>
+      <h1>Every enquiry answered in <span class="grad">under a minute</span> — with a price, a score, and a follow-up.</h1>
+      <p class="lede">LeadForge AI links a website quote engine, a document-grounded AI chatbot,
+      deterministic lead scoring, Python competitor monitoring and SEO into one machine for
+      service businesses. Demoed live on fictional <b>NorthPeak Renovations</b> — try the quote
+      engine and the chatbot right here.</p>
+      <div class="ctaRow">
+        <a class="btn" href="#quote">Try the live quote engine ↓</a>
+        <a class="btn secondary" href="case-study.html">Read the case study</a>
+      </div>
+      <div class="trustRow">
+        <span class="chip"><b>36/36</b> system tests pass</span>
+        <span class="chip"><b>20/20</b> chatbot questions</span>
+        <span class="chip"><b>0</b> invented prices</span>
+        <span class="chip"><b>92/100</b> SEO audit, real site</span>
+      </div>
+
+      <div class="card statusPanel reveal">
+        <div class="statusHead">
+          <b>System status</b>
+          <span class="badge teal"><span class="dot"></span>All modules operational (demo)</span>
+        </div>
+        <div class="statusGrid">
+          <div class="stat"><div class="num"><span data-count="90" data-suffix="s">0</span></div><div class="lbl">quote → lead in CRM</div></div>
+          <div class="stat"><div class="num"><span data-count="44">0</span></div><div class="lbl">knowledge chunks, cited answers</div></div>
+          <div class="stat"><div class="num"><span data-count="6">0</span></div><div class="lbl">modules, one pipeline</div></div>
+        </div>
+        <div class="feed" id="systemFeed">system feed loading…</div>
+        <p class="small" style="margin:10px 0 0">Sample events from the demo pipeline. NorthPeak Renovations and its prices are fictional and labelled everywhere.</p>
+      </div>
+    </div>
+
+    <!-- QUOTE ENGINE (working) -->
+    <div class="card glow reveal d1" id="quote">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 style="font-size:24px;margin:0">Instant Quote Engine</h2>
+        <span class="badge teal">Module 1 · live</span>
+      </div>
+      <p class="small" style="margin:8px 0 0">NorthPeak Renovations (fictional) · Riverton · Lakeview · Northgate · Elm District · Harbor Town</p>
+      <label>Service</label>
+      <select id="service">
+        <option value="painting">Interior Painting — $2.40/sq ft</option>
+        <option value="flooring">Flooring Installation — $6.50/sq ft</option>
+        <option value="roofing">Roofing — $4.80/sq ft</option>
+        <option value="concrete">Concrete Work — $9.00/sq ft</option>
+      </select>
+      <div class="grid2">
+        <div><label>Area (sq ft)</label><input id="area" type="number" value="600" min="1" max="100000"></div>
+        <div><label>Material tier</label>
+          <select id="tier"><option value="essential">Essential ×0.85</option>
+          <option value="standard" selected>Standard ×1.00</option>
+          <option value="premium">Premium ×1.35</option></select></div>
+      </div>
+      <label>Extras</label>
+      <div class="extras">
+        <label><input type="checkbox" class="extra" value="removal"> Removal &amp; disposal +$350</label>
+        <label><input type="checkbox" class="extra" value="cleanup"> Deep cleanup +$180</label>
+        <label><input type="checkbox" class="extra" value="warranty"> 5-yr warranty +6%</label>
+        <label><input type="checkbox" class="extra" value="rush"> Rush start +12%</label>
+      </div>
+      <label>Estimated range</label>
+      <div class="range" id="range">—</div>
+      <table id="items"></table>
+      <p class="small">Deterministic formula from versioned price book <b class="mono">northpeak-pricebook-v1</b>.
+      The server recomputes every quote — client totals are never trusted, and the AI is never allowed to price.
+      Final price after free site visit.</p>
+
+      <form id="leadForm">
+        <h3 style="margin-top:20px">Get this quote confirmed</h3>
+        <div class="grid2">
+          <div><label>Your name</label><input id="name" required autocomplete="name"></div>
+          <div><label>Phone / WhatsApp</label><input id="phone" required autocomplete="tel" placeholder="+1 555 010 2233"></div>
+          <div><label>Email (optional)</label><input id="email" type="email" autocomplete="email"></div>
+          <div><label>Your area</label><select id="city">
+            <option>Riverton</option><option>Lakeview</option><option>Northgate</option>
+            <option>Elm District</option><option>Harbor Town</option><option>Other</option></select></div>
+          <div><label>Budget (USD)</label><input id="budget" type="number" min="0" placeholder="2000"></div>
+          <div><label>Start within (days)</label><input id="timeline" type="number" min="1" placeholder="14"></div>
+        </div>
+        <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink)">
+          <input type="checkbox" id="consent" style="width:auto;margin-top:4px" required>
+          <span>I agree to be contacted about this quote. (Demo: test data only, no real business.)</span></label>
+        <button class="btn full" type="submit">Send my quote request →</button>
+        <p id="leadResult" class="small" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- LEAD FLOW -->
+  <section id="system">
+    <div class="secHead reveal">
+      <div class="eyebrow">How one lead travels</div>
+      <h2>Visitor to booked job, with no step left waiting.</h2>
+      <p>Research first: home-service businesses lose jobs because enquiries wait. So every stage
+      here is automatic, measured, and honest about what is real vs simulated.</p>
+    </div>
+    <div class="card reveal" style="padding:14px 10px">
+      <div class="flow">
+        <div class="flowNode"><div class="orb"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div><b>Visitor</b><span>Google · SEO service-area pages</span></div>
+        <div class="flowNode"><div class="orb"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></div><b>Quote</b><span>itemised range, price book</span></div>
+        <div class="flowNode"><div class="orb"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><b>Chatbot</b><span>RAG answers, citations, qualifies</span></div>
+        <div class="flowNode"><div class="orb"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 3 4 5"/></svg></div><b>Score</b><span>deterministic scorecard + reasons</span></div>
+        <div class="flowNode"><div class="orb"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><b>CRM</b><span>D1 + Sheets, owner alert, follow-up</span></div>
+        <div class="flowNode"><div class="orb"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><b>Dashboard</b><span>hot leads, competitor, SEO</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES BENTO -->
+  <section id="modules">
+    <div class="secHead reveal">
+      <div class="eyebrow">Six modules · four skills</div>
+      <h2>Not a calculator. A system — every module tested.</h2>
+      <p>Website, AI automation, Python data and SEO, linked into one pipeline.
+      Each module also stands alone as a portfolio project with its own test evidence.</p>
+    </div>
+    <div class="bento">
+      <div class="card wide reveal">
+        <div class="skillTag">Website · Module 1</div>
+        <h3><span class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 16h6"/></svg></span>Quote Engine Website</h3>
+        <p class="small">Itemised price range from a versioned price book, embeddable widget,
+        lead capture with honeypot + consent. The server recomputes every quote — a tampered
+        browser total can never become the price.</p>
+        <span class="testTag">✓ 6 pricing tests · hand-calculated ranges match</span>
+      </div>
+      <div class="card wide reveal d1">
+        <div class="skillTag">AI Automation · Module 2</div>
+        <h3><span class="icon"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg></span>RAG AI Chatbot</h3>
+        <p class="small">Answers only from 44 business document chunks, with citations.
+        Prompt-injection tripwires, a currency post-check against the price book, and an honest
+        human handoff when it does not know. Try it — bottom-right button.</p>
+        <span class="testTag">✓ 20/20 questions · discount-trap + injection included</span>
+      </div>
+      <div class="card reveal">
+        <div class="skillTag">Automation · Module 3</div>
+        <h3><span class="icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/></svg></span>Lead Automation</h3>
+        <p class="small">Validate → dedupe → explainable score → CRM → owner alert + follow-up draft.
+        Importable n8n workflow mirrors the same rules visually.</p>
+        <span class="testTag">✓ hot lead = 100, 6 reasons stored</span>
+      </div>
+      <div class="card reveal d1">
+        <div class="skillTag">Python Data · Module 4</div>
+        <h3><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>Competitor Monitor</h3>
+        <p class="small">Python snapshots public price/rating pages daily on GitHub Actions
+        and reports only what changed, with the source URL on every row.</p>
+        <span class="testTag">✓ 5/5 tests · planted −8% promo detected</span>
+      </div>
+      <div class="card reveal d2">
+        <div class="skillTag">SEO · Module 5</div>
+        <h3><span class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>SEO + AEO Audit</h3>
+        <p class="small">Technical audit script → JSON + HTML report, plus a 25-query
+        AI-visibility (AEO) audit template. No ranking guarantees, tracking only.</p>
+        <span class="testTag">✓ real run: howmanytobuy.com 92/100</span>
+      </div>
+      <div class="card reveal d3">
+        <div class="skillTag">Data · Module 6</div>
+        <h3><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Owner Dashboard</h3>
+        <p class="small">Hot leads first, quote pipeline, competitor and SEO signals on one
+        screen. Hand-drawn SVG charts, zero CDN. <a href="dashboard.html">Open it →</a></p>
+        <span class="testTag">✓ sample data labelled, live-ready</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH STORY -->
+  <section id="research">
+    <div class="secHead reveal">
+      <div class="eyebrow">Built research-first</div>
+      <h2>The hard work is the point — and it is documented.</h2>
+      <p>Before code: market research, competitor teardowns, free-tier limits verified,
+      guardrails designed. After code: tests, honest labels, a case study.</p>
+    </div>
+    <div class="steps">
+      <div class="card reveal"><div class="stepNum">STEP 01</div><h3>Market research</h3>
+        <p class="small">Top AI/automation sellers sell <b>booked jobs</b>, not “automation”.
+        Speed-to-lead, follow-up and reviews are what buyers pay for — so the system is built around those.</p></div>
+      <div class="card reveal d1"><div class="stepNum">STEP 02</div><h3>Guardrail design</h3>
+        <p class="small">2026 expert pattern: <b>AI talks, code decides.</b> Pricing and scoring are
+        deterministic; the chatbot can never invent a price or a promise.</p></div>
+      <div class="card reveal d2"><div class="stepNum">STEP 03</div><h3>Build + test</h3>
+        <p class="small"><b>36/36</b> system tests, <b>20/20</b> chatbot questions, <b>9</b> Python tests —
+        pricing, scoring, injection, dedupe, diff detection, SEO audit. All passing, all reproducible.</p></div>
+      <div class="card reveal d3"><div class="stepNum">STEP 04</div><h3>Honest labels</h3>
+        <p class="small">Fictional business labelled, sample data labelled, simulated sending labelled.
+        What is real is stated; what is not claimed is stated too.</p></div>
+    </div>
+
+    <div class="card reveal" style="margin-top:16px">
+      <h3 style="margin-bottom:4px">Real vs simulated — honestly</h3>
+      <table>
+        <tr><th>Part</th><th>Status</th></tr>
+        <tr><td>Quote formula, ranges, server recompute</td><td>✅ Real code, tested</td></tr>
+        <tr><td>Chatbot retrieval, citations, guardrails</td><td>✅ Real; LLM only if owner adds an API-key secret</td></tr>
+        <tr><td>Lead validation, dedupe, scoring, CRM, outbox</td><td>✅ Real when deployed via Git + database bound; demo mode otherwise</td></tr>
+        <tr><td>n8n workflow · Python monitor · SEO audit</td><td>✅ Real, importable / runnable, tested</td></tr>
+        <tr><td>Business, prices, sample leads</td><td>🎭 Fictional, labelled</td></tr>
+        <tr><td>WhatsApp / email sending</td><td>📝 Drafts only — real sending needs official API + approval + per-message cost</td></tr>
+        <tr><td>Ranking / AI-mention improvement</td><td>❌ Not claimed — tracking only</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="card glow ctaBand reveal">
+      <div class="eyebrow">Founding pilot · one client</div>
+      <div class="priceBig">$499</div>
+      <p class="lede" style="margin:6px auto;max-width:62ch">14 days: quote engine + AI chatbot + lead automation + dashboard,
+      set up on <b>your</b> accounts. You own the code, data and logins — no lock-in.</p>
+      <p class="small" style="max-width:66ch;margin:10px auto 0">Process guarantee: every lead answered with a price range and logged
+      in your CRM within 60 seconds, or I keep working free until it does. Usage costs at cost on your
+      accounts, stated upfront. In exchange: permission to document results as a case study.
+      Modules also available separately ($50–$350).</p>
+      <div class="ctaRow" style="justify-content:center">
+        <a class="btn" href="#quote">See it working first ↑</a>
+        <a class="btn secondary" href="case-study.html">Full case study</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button id="chatFab">💬 Ask NorthPeak AI</button>
+<div id="chatBox" role="dialog" aria-label="NorthPeak AI chat">
+  <div class="chatHead"><span class="dot"></span>NorthPeak AI Assistant <span class="badge">DEMO</span></div>
+  <div id="chatLog"></div>
+  <div class="chatRow"><input id="chatInput" placeholder="Painting ka rate kya hai?" maxlength="2000">
+  <button id="chatSend">Send</button></div>
+</div>
+
+<footer>LeadForge AI flagship demo · NorthPeak Renovations is fictional · Built by Muhammad Shahzaib (BSIT, gold medalist) ·
+<a href="case-study.html">How this system works</a> · <a href="dashboard.html">Owner dashboard</a></footer>
+<script src="assets/app.js"></script>
+<script src="assets/visual.js"></script>
+</body></html>

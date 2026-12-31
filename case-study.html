@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeadForge AI — Case Study, Architecture &amp; Test Evidence</title>
+<meta name="description" content="How LeadForge AI was researched, designed and tested: market research, guardrails, architecture, 36/36 tests, real vs simulated. Personal Project by Muhammad Shahzaib.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><nav class="nav"><div class="brand">LeadForge <span>AI</span></div>
+<span class="badge">Personal Project · fictional demo business</span><div class="spacer"></div>
+<a href="index.html">Live Demo</a><a href="dashboard.html">Dashboard</a><a href="#evidence">Test Evidence</a></nav></header>
+
+<main class="wrap">
+  <section class="hero" style="grid-template-columns:1fr;margin-top:26px">
+    <div class="blob b1"></div>
+    <div class="reveal in">
+      <div class="eyebrow">Case study · research → design → build → test</div>
+      <h1>One system, <span class="grad">four skills</span> — and the research behind it.</h1>
+      <p class="lede">LeadForge AI links website + quote engine, a RAG AI chatbot, lead automation,
+      Python data pipelines and SEO into one lead &amp; growth system for a contractor — demoed on
+      fictional <b>NorthPeak Renovations</b>. Built by Muhammad Shahzaib (BSIT, gold medalist).
+      The problem: home-service businesses lose jobs because enquiries wait. LeadForge answers in
+      under a minute with a price range, qualifies the lead, and puts it in front of the owner — scored, with reasons.</p>
+      <div class="trustRow">
+        <span class="chip"><b>36/36</b> system tests</span><span class="chip"><b>20/20</b> chatbot questions</span>
+        <span class="chip"><b>9/9</b> Python tests</span><span class="chip"><b>92/100</b> SEO audit, real site</span>
+        <span class="chip"><b>0</b> invented prices</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="secHead reveal"><div class="eyebrow">Timeline</div><h2>How this was actually built.</h2></div>
+    <div class="card reveal"><div class="timeline">
+      <div class="tItem"><div class="when">Research · Day 0</div><h3>Market before code</h3>
+        <p class="small">Teardown of AI/automation agencies and top freelancers: winners sell <b>booked jobs</b>,
+        not features. Speed-to-lead, estimate follow-up and review requests are what buyers pay for.
+        Pricing ladder set from published system prices, not guesswork.</p></div>
+      <div class="tItem"><div class="when">Design · Day 0</div><h3>Guardrails first</h3>
+        <p class="small">Architecture decided around one rule — <b>AI talks, code decides.</b> Pricing and
+        scoring deterministic; chatbot grounded in documents with citations; every free-tier limit
+        verified before depending on it; fallback chain for every AI call.</p></div>
+      <div class="tItem"><div class="when">Build · Day 1</div><h3>The spine goes live</h3>
+        <p class="small">Quote engine + lead pipeline + RAG chatbot deployed on Cloudflare Pages.
+        Server recomputes quotes; leads validated, de-duplicated and scored with stored reasons.</p></div>
+      <div class="tItem"><div class="when">Build · Day 2</div><h3>Automation, Python, SEO, dashboard</h3>
+        <p class="small">Importable n8n workflow mirroring the same scorecard, Python competitor monitor
+        on GitHub Actions, SEO/AEO audit module run against a real live site, owner dashboard.</p></div>
+      <div class="tItem" style="padding-bottom:0"><div class="when">Verify · Day 2</div><h3>Tests, labels, case study</h3>
+        <p class="small">36/36 + 20/20 + 9/9 tests passing. Fictional business, sample data and simulated
+        sending labelled everywhere. This page is the evidence.</p></div>
+    </div></div>
+  </section>
+
+  <section>
+    <div class="secHead reveal"><div class="eyebrow">Architecture</div><h2>Every module earns its place in the pipeline.</h2></div>
+    <div class="card reveal"><svg viewBox="0 0 1040 430" width="100%" role="img" aria-label="LeadForge architecture diagram" font-family="system-ui,sans-serif">
+    <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#d8a94e"/></marker></defs>
+    <g font-size="15" fill="#eef2f8">
+      <rect x="10" y="40" width="200" height="86" rx="14" fill="#16223c" stroke="#243353"/>
+      <text x="110" y="74" text-anchor="middle" font-weight="800">Visitor</text>
+      <text x="110" y="98" text-anchor="middle" fill="#9fb0c9" font-size="13">Google · SEO pages</text>
+      <rect x="270" y="40" width="220" height="86" rx="14" fill="#16223c" stroke="#d8a94e"/>
+      <text x="380" y="74" text-anchor="middle" font-weight="800">Quote Engine</text>
+      <text x="380" y="98" text-anchor="middle" fill="#9fb0c9" font-size="13">deterministic price book</text>
+      <rect x="550" y="40" width="220" height="86" rx="14" fill="#16223c" stroke="#d8a94e"/>
+      <text x="660" y="74" text-anchor="middle" font-weight="800">RAG AI Chatbot</text>
+      <text x="660" y="98" text-anchor="middle" fill="#9fb0c9" font-size="13">docs only · citations · guardrail</text>
+      <rect x="830" y="40" width="200" height="86" rx="14" fill="#16223c" stroke="#3ecf8e"/>
+      <text x="930" y="74" text-anchor="middle" font-weight="800">Lead Pipeline</text>
+      <text x="930" y="98" text-anchor="middle" fill="#9fb0c9" font-size="13">validate · dedupe · score</text>
+
+      <rect x="830" y="200" width="200" height="86" rx="14" fill="#16223c" stroke="#243353"/>
+      <text x="930" y="234" text-anchor="middle" font-weight="800">D1 + Sheets CRM</text>
+      <text x="930" y="258" text-anchor="middle" fill="#9fb0c9" font-size="13">source of truth + mirror</text>
+      <rect x="550" y="200" width="220" height="86" rx="14" fill="#16223c" stroke="#243353"/>
+      <text x="660" y="234" text-anchor="middle" font-weight="800">Automation</text>
+      <text x="660" y="258" text-anchor="middle" fill="#9fb0c9" font-size="13">owner alert · follow-up draft · n8n</text>
+      <rect x="270" y="200" width="220" height="86" rx="14" fill="#16223c" stroke="#243353"/>
+      <text x="380" y="234" text-anchor="middle" font-weight="800">Python Data</text>
+      <text x="380" y="258" text-anchor="middle" fill="#9fb0c9" font-size="13">competitor monitor · diff report</text>
+      <rect x="10" y="200" width="200" height="86" rx="14" fill="#16223c" stroke="#243353"/>
+      <text x="110" y="234" text-anchor="middle" font-weight="800">SEO Module</text>
+      <text x="110" y="258" text-anchor="middle" fill="#9fb0c9" font-size="13">technical audit · AEO 25-query</text>
+
+      <rect x="320" y="340" width="400" height="70" rx="14" fill="#1d2c4d" stroke="#d8a94e"/>
+      <text x="520" y="370" text-anchor="middle" font-weight="800">Owner Dashboard</text>
+      <text x="520" y="394" text-anchor="middle" fill="#9fb0c9" font-size="13">hot leads · pipeline · competitor · SEO — one screen</text>
+    </g>
+    <g stroke="#d8a94e" stroke-width="2.5" fill="none">
+      <path d="M210 83 H262" marker-end="url(#arr)"/>
+      <path d="M490 83 H542" marker-end="url(#arr)"/>
+      <path d="M770 83 H822" marker-end="url(#arr)"/>
+      <path d="M930 126 V192" marker-end="url(#arr)"/>
+      <path d="M830 243 H778" marker-end="url(#arr)"/>
+      <path d="M550 243 H498" marker-end="url(#arr)"/>
+      <path d="M270 243 H218" marker-end="url(#arr)"/>
+      <path d="M520 286 V332" marker-end="url(#arr)"/>
+    </g>
+  </svg>
+    <p class="small">Stack: Cloudflare Pages + Functions · D1 · Google Sheets mirror via Apps Script ·
+    Python (stdlib) on GitHub Actions · n8n visual workflow. AI: Gemini (optional secret) →
+    retrieval-only fallback. <b>AI never prices and never scores</b> — deterministic code does, with reasons.
+    API keys live only in platform secrets, never in frontend code, repo or chat.</p></div>
+    <div class="shot reveal" style="margin-top:16px">SCREENSHOT / 90-SECOND VIDEO SLOT — end-to-end flow: visitor → quote → chat → score → CRM → dashboard<br>(recorded on the live demo; placeholder until published)</div>
+  </section>
+
+  <section>
+    <div class="secHead reveal"><div class="eyebrow">Key decisions</div><h2>Choices a client can interrogate.</h2></div>
+    <div class="decision">
+      <div class="card reveal"><h3>AI talks, code decides</h3><p class="small">The chatbot retrieves and explains;
+        pricing, scoring and routing are deterministic code with stored reasons. A currency post-check
+        blocks any amount the price book did not authorise. This is the difference between a demo bot
+        and a system a business can trust with prices.</p></div>
+      <div class="card reveal d1"><h3>Always-on, not laptop-on</h3><p class="small">Live automation runs on Cloudflare,
+        so the demo — and a client's system — works when the builder's laptop is off. n8n is the visual
+        mirror of the same rules, not a single point of failure.</p></div>
+      <div class="card reveal"><h3>Client owns everything</h3><p class="small">Code, data, accounts and logins belong to
+        the client. No platform lock-in, usage at cost, stated upfront. Positioned against all-in-one
+        SaaS bundles whose usage billing and templates clients cannot leave.</p></div>
+      <div class="card reveal d1"><h3>Honesty as a feature</h3><p class="small">Fictional demo labelled, sample data labelled,
+        drafts labelled as drafts, no ranking or AI-mention guarantees. Trust is the product when the
+        builder is new — so the evidence table below hides nothing.</p></div>
+    </div>
+  </section>
+
+  <section id="modules">
+    <div class="secHead reveal"><div class="eyebrow">Modules &amp; evidence</div><h2>Six modules, each with test proof.</h2></div>
+    <div class="bento">
+      <div class="card wide reveal"><div class="skillTag">Website</div><h3>1 · Website &amp; Quote Engine</h3>
+        <p class="small">Itemised range from a versioned price book; server recomputes every quote, client totals never trusted.</p>
+        <span class="testTag">✓ 6 pricing tests incl. hand-calculated ranges</span></div>
+      <div class="card wide reveal d1"><div class="skillTag">AI Automation</div><h3>2 · RAG AI Chatbot</h3>
+        <p class="small">44-chunk knowledge base, retrieval with citations, prompt-injection tripwires,
+        currency post-check, honest handoff.</p>
+        <span class="testTag">✓ 20/20 question suite</span></div>
+      <div class="card reveal"><div class="skillTag">Automation</div><h3>3 · Lead Automation</h3>
+        <p class="small">Validate → dedupe → explainable scorecard → D1 + outbox → Sheets mirror. n8n JSON included.</p>
+        <span class="testTag">✓ hot=100 · spam · dedupe</span></div>
+      <div class="card reveal d1"><div class="skillTag">Python Data</div><h3>4 · Competitor Monitor</h3>
+        <p class="small">Public pages → snapshots → diff report, source URL per row, daily on GitHub Actions.</p>
+        <span class="testTag">✓ 5/5 · −8% promo detected</span></div>
+      <div class="card reveal d2"><div class="skillTag">SEO</div><h3>5 · SEO + AEO Module</h3>
+        <p class="small">Technical audit → JSON + HTML report; 25-query AI-visibility template.</p>
+        <span class="testTag">✓ real site 92/100 · 31 Dec 2026</span></div>
+      <div class="card reveal d3"><div class="skillTag">Data</div><h3>6 · Owner Dashboard</h3>
+        <p class="small">KPIs and hand-drawn SVG charts, no CDN. Sample labelled; live aggregates from D1.</p>
+        <span class="testTag">✓ <a href="dashboard.html">open dashboard</a></span></div>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="secHead reveal"><div class="eyebrow">Test evidence</div><h2>Numbers, not adjectives.</h2></div>
+    <div class="card reveal"><table>
+      <tr><th>Suite</th><th>Covers</th><th>Result</th></tr>
+      <tr><td>Day 1 system suite</td><td>Pricing, scoring, guardrails, KB retrieval</td><td><b>36/36 pass</b></td></tr>
+      <tr><td>Chatbot question suite</td><td>Answerable, Roman Urdu, discount-trap, injection, out-of-scope</td><td><b>20/20 pass</b></td></tr>
+      <tr><td>Python monitor</td><td>Diff detection, unchanged silence, CSV/JSON output</td><td><b>5/5 pass</b></td></tr>
+      <tr><td>SEO audit</td><td>Title/meta/H1/schema/links/alt/robots/sitemap</td><td><b>4/4 pass</b></td></tr>
+      <tr><td>Real-world run</td><td>howmanytobuy.com technical audit, 31 Dec 2026</td><td><b>92/100</b> (10 pass, 2 warn)</td></tr>
+    </table>
+    <p class="small" style="margin-top:12px">Worked quote example: flooring, 600 sq ft, standard tier →
+    server-verified range issued from price book <span class="mono">northpeak-pricebook-v1</span>;
+    sample hot lead scores <b>100</b> with 6 stored reasons. Reproduce both on the <a href="index.html">live demo</a>.</p></div>
+
+    <div class="card reveal" style="margin-top:16px"><h3>Real vs simulated — honestly</h3><table>
+      <tr><th>Part</th><th>Status</th></tr>
+      <tr><td>Quote formula, ranges, server recompute</td><td>✅ Real code, tested</td></tr>
+      <tr><td>Chatbot retrieval, citations, guardrails</td><td>✅ Real; LLM only if owner adds API-key secret</td></tr>
+      <tr><td>Lead validation, dedupe, scoring, D1, outbox</td><td>✅ Real when deployed via Git + D1 bound; demo mode otherwise (API reports its own mode)</td></tr>
+      <tr><td>n8n workflow</td><td>✅ Importable JSON, same scorecard; live automation is the Cloudflare pipeline</td></tr>
+      <tr><td>Competitor monitor + SEO audit</td><td>✅ Real Python, tested; demo competitor fictional, SEO run on builder's real site</td></tr>
+      <tr><td>Business, prices, sample leads</td><td>🎭 Fictional, labelled</td></tr>
+      <tr><td>WhatsApp/email sending</td><td>📝 Drafts only — official API, approval and per-message cost required</td></tr>
+      <tr><td>Ranking / AI-mention improvement</td><td>❌ Not claimed — tracking only, no guarantees</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="card glow ctaBand reveal">
+      <div class="eyebrow">Founding pilot · one client</div>
+      <div class="priceBig">$499</div>
+      <p class="lede" style="margin:6px auto;max-width:62ch">14 days: quote engine + AI chatbot + lead automation + dashboard,
+      on <b>your</b> accounts — you own the code, data and logins, no lock-in.</p>
+      <p class="small" style="max-width:66ch;margin:10px auto 0">Process guarantee: every lead answered with a price range and logged
+      in your CRM within 60 seconds, or I keep working free until it does. Usage at cost, stated upfront.
+      In exchange: permission to document results as a case study. Modules separately $50–$350.</p>
+      <div class="ctaRow" style="justify-content:center"><a class="btn" href="index.html#quote">Try the live system</a>
+      <a class="btn secondary" href="dashboard.html">Owner dashboard</a></div>
+    </div>
+    <div class="card reveal" style="margin-top:16px"><h3>Security notes</h3>
+      <p class="small">API keys only in Cloudflare/GitHub secrets — never in frontend code, repo or chat.
+      Honeypot + validation + payload caps on forms. Free-tier AI used with fictional demo data only;
+      client production uses the client's paid accounts, stated upfront. Competitor monitoring uses
+      public pages only and respects robots.txt.</p></div>
+  </section>
+</main>
+<footer>LeadForge AI · Personal Project · NorthPeak Renovations is fictional · Built by Muhammad Shahzaib</footer>
+<script src="assets/visual.js"></script>
+</body></html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner Dashboard — LeadForge AI Demo</title>
+<meta name="description" content="LeadForge AI owner dashboard: hot leads, quote pipeline, competitor and SEO signals on one screen. Sample data labelled.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><nav class="nav"><div class="brand">LeadForge <span>AI</span></div>
+<span class="badge"><span class="dot"></span>Demo data · sample leads</span><div class="spacer"></div>
+<a href="index.html">Quote Site</a><a href="case-study.html">Case Study</a></nav></header>
+
+<main class="wrap">
+  <section class="hero" style="grid-template-columns:1fr;margin-top:26px">
+    <div class="blob b2"></div>
+    <div class="reveal in">
+      <div class="eyebrow">Owner dashboard · Module 6</div>
+      <h1 style="font-size:clamp(32px,4.6vw,52px)">Hot leads first. <span class="grad">Everything else, one screen.</span></h1>
+      <p class="lede">Quote pipeline, competitor moves and SEO signals beside the leads they produced.
+      <span id="dataLabel">Sample data loading…</span>
+      Live mode reads aggregates from D1 once the API deploys via Git.</p>
+      <p class="small" id="dashError" style="color:#ff7a59"></p>
+    </div>
+  </section>
+
+  <section style="margin-top:34px" class="features">
+    <div class="card glow reveal"><div class="small">New leads · 7 days (sample)</div>
+      <div class="kpi" id="kpiLeads">—</div><div class="small" id="kpiTiers"></div></div>
+    <div class="card reveal d1"><div class="small">Quote pipeline value (sample)</div>
+      <div class="kpi" id="kpiPipeline">—</div><div class="small">sum of quote maximums, open leads</div></div>
+    <div class="card reveal d2"><div class="small">Median first response</div>
+      <div class="kpi" id="kpiResponse">—</div><div class="small">automation draft + owner alert (simulated send)</div></div>
+  </section>
+
+  <section style="margin-top:16px" class="features">
+    <div class="card reveal"><h3>Leads per day</h3><div id="chartDays"></div></div>
+    <div class="card reveal d1"><h3>Lead tiers</h3><div id="chartTiers"></div></div>
+    <div class="card reveal d2"><h3>Quotes by service</h3><div id="chartServices"></div><div id="serviceValues"></div></div>
+  </section>
+
+  <div class="card reveal" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h3 style="margin:0">Latest leads <span class="badge">sample</span></h3>
+      <span class="chip">scorecard: service +20 · area +15 · budget +25 · timeline +20 · phone +10 · quote +10</span>
+    </div>
+    <div style="overflow:auto;margin-top:10px"><table>
+      <tr><th>Lead</th><th>Service</th><th>Area</th><th>Quote range</th><th>Score</th><th>Tier</th><th>Status</th></tr>
+      <tbody id="leadRows"></tbody>
+    </table></div>
+    <p class="small">Every lead stores its scoring reasons. <b>AI never scores</b> — deterministic code does,
+    so the owner can always ask “why is this lead hot?” and get an answer.</p>
+  </div>
+
+  <section style="margin-top:16px" class="features">
+    <div class="card reveal"><div class="skillTag">Python · Module 4</div><h3>Competitor monitor</h3><div id="competitorPanel"></div></div>
+    <div class="card reveal d1"><div class="skillTag">SEO · Module 5</div><h3>SEO module</h3><div id="seoPanel"></div></div>
+    <div class="card reveal d2"><div class="skillTag">Automation · Module 3</div><h3>Outbox</h3><div id="outboxPanel"></div></div>
+  </section>
+
+  <div class="card reveal" style="margin-top:16px">
+    <h3>🔐 Owner login <span class="badge">placeholder</span></h3>
+    <p class="small">Public read-only demo. In production, write actions sit behind a password login
+    (secret set by the owner in Cloudflare, signed HttpOnly cookie, rate-limited) or Cloudflare Access.
+    No password is set in this demo and none should ever be shared in chat.</p>
+    <div class="grid2"><input type="password" placeholder="Owner password (disabled in demo)" disabled>
+    <button class="btn secondary" style="margin:0;justify-content:center" disabled>Login disabled in demo</button></div>
+  </div>
+</main>
+<footer>LeadForge AI demo · sample data labelled · NorthPeak Renovations is fictional · Built by Muhammad Shahzaib</footer>
+<script src="assets/dashboard.js"></script>
+<script src="assets/visual.js"></script>
+</body></html>
