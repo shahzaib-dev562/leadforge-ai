@@ -1,0 +1,6 @@
+run_id,competitor,item,price,currency,rating,source_url,captured_at
+sample-run-2,Rival Floors Co (fictional),Flooring installation,6.53,USD,4.6,sample-pages/rival-flooring-run2.html,2026-12-31T09:47:22+00:00
+sample-run-2,Rival Floors Co (fictional),Interior painting,2.6,USD,4.4,sample-pages/rival-flooring-run2.html,2026-12-31T09:47:22+00:00
+sample-run-2,Rival Floors Co (fictional),Roofing,5.45,USD,4.8,sample-pages/rival-flooring-run2.html,2026-12-31T09:47:22+00:00
+sample-run-2,Rival Floors Co (fictional),Concrete work,9.8,USD,4.5,sample-pages/rival-flooring-run2.html,2026-12-31T09:47:22+00:00
+sample-run-2,Rival Floors Co (fictional),Deck building,14.0,USD,4.9,sample-pages/rival-flooring-run2.html,2026-12-31T09:47:22+00:00

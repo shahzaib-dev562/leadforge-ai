@@ -1,0 +1,42 @@
+[
+  {
+    "run_id": "sample-run-1",
+    "competitor": "Rival Floors Co (fictional)",
+    "item": "Flooring installation",
+    "price": 7.1,
+    "currency": "USD",
+    "rating": 4.6,
+    "source_url": "sample-pages/rival-flooring-run1.html",
+    "captured_at": "2026-12-31T09:47:22+00:00"
+  },
+  {
+    "run_id": "sample-run-1",
+    "competitor": "Rival Floors Co (fictional)",
+    "item": "Interior painting",
+    "price": 2.6,
+    "currency": "USD",
+    "rating": 4.4,
+    "source_url": "sample-pages/rival-flooring-run1.html",
+    "captured_at": "2026-12-31T09:47:22+00:00"
+  },
+  {
+    "run_id": "sample-run-1",
+    "competitor": "Rival Floors Co (fictional)",
+    "item": "Roofing",
+    "price": 5.2,
+    "currency": "USD",
+    "rating": 4.7,
+    "source_url": "sample-pages/rival-flooring-run1.html",
+    "captured_at": "2026-12-31T09:47:22+00:00"
+  },
+  {
+    "run_id": "sample-run-1",
+    "competitor": "Rival Floors Co (fictional)",
+    "item": "Concrete work",
+    "price": 9.8,
+    "currency": "USD",
+    "rating": 4.5,
+    "source_url": "sample-pages/rival-flooring-run1.html",
+    "captured_at": "2026-12-31T09:47:22+00:00"
+  }
+]

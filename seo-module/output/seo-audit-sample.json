@@ -1,0 +1,68 @@
+{
+  "url": "https://northpeak.example/flooring (fictional sample)",
+  "audited_at": "2026-12-31T09:47:23+00:00",
+  "score": 95,
+  "checks": [
+    {
+      "check": "HTTP status",
+      "status": "pass",
+      "evidence": "status 200",
+      "fix": ""
+    },
+    {
+      "check": "Title tag",
+      "status": "pass",
+      "evidence": "\"Flooring Installation in Riverton | NorthPeak Renovations\" (57 chars)",
+      "fix": ""
+    },
+    {
+      "check": "Meta description",
+      "status": "pass",
+      "evidence": "154 chars: \"Flooring installation in Riverton with an instant online quote range, licensed installers and a 5-year workmanship warra\"",
+      "fix": ""
+    },
+    {
+      "check": "H1 heading",
+      "status": "pass",
+      "evidence": "1 H1: \"Flooring Installation in Riverton\"",
+      "fix": ""
+    },
+    {
+      "check": "Canonical",
+      "status": "pass",
+      "evidence": "https://northpeak.example/flooring",
+      "fix": ""
+    },
+    {
+      "check": "Schema (JSON-LD)",
+      "status": "pass",
+      "evidence": "1 JSON-LD block(s)",
+      "fix": ""
+    },
+    {
+      "check": "Open Graph",
+      "status": "pass",
+      "evidence": "Flooring Installation in Riverton",
+      "fix": ""
+    },
+    {
+      "check": "Internal links",
+      "status": "pass",
+      "evidence": "3 internal, 1 external",
+      "fix": ""
+    },
+    {
+      "check": "Image alt text",
+      "status": "warn",
+      "evidence": "2 images, 1 without alt",
+      "fix": "Describe each meaningful image in alt text."
+    },
+    {
+      "check": "Page weight (HTML)",
+      "status": "pass",
+      "evidence": "1.1 KB HTML",
+      "fix": ""
+    }
+  ],
+  "note": "Tracking + fixes only. No ranking guarantee."
+}

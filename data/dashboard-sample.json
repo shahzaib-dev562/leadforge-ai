@@ -1,0 +1,161 @@
+{
+  "competitor": {
+    "changes": [
+      {
+        "change": "price change",
+        "changePct": -8.0,
+        "item": "Flooring installation",
+        "oldPrice": 7.1,
+        "price": 6.53,
+        "source": "python-monitor/sample-pages/rival-flooring-run2.html"
+      },
+      {
+        "change": "price change",
+        "changePct": 4.8,
+        "item": "Roofing",
+        "oldPrice": 5.2,
+        "price": 5.45,
+        "source": "python-monitor/sample-pages/rival-flooring-run2.html"
+      },
+      {
+        "change": "new item",
+        "changePct": null,
+        "item": "Deck building",
+        "oldPrice": null,
+        "price": 14.0,
+        "source": "python-monitor/sample-pages/rival-flooring-run2.html"
+      }
+    ],
+    "label": "Rival Floors Co (fictional) \u2014 Python monitor sample run"
+  },
+  "generatedFor": "NorthPeak Renovations (fictional)",
+  "kpis": {
+    "cold": 6,
+    "hot": 6,
+    "medianFirstResponseSec": 74,
+    "newLeads7d": 23,
+    "pipelineValue": 48210,
+    "warm": 11
+  },
+  "label": "SAMPLE DATA \u2014 fictional demo leads, not real customers",
+  "latestLeads": [
+    {
+      "area": "Riverton",
+      "name": "Sample A",
+      "quoteMax": 7280,
+      "quoteMin": 5980,
+      "score": 95,
+      "service": "Flooring",
+      "status": "new",
+      "tier": "hot"
+    },
+    {
+      "area": "Lakeview",
+      "name": "Sample B",
+      "quoteMax": 1613,
+      "quoteMin": 1325,
+      "score": 80,
+      "service": "Painting",
+      "status": "contacted",
+      "tier": "hot"
+    },
+    {
+      "area": "Northgate",
+      "name": "Sample C",
+      "quoteMax": 8669,
+      "quoteMin": 7121,
+      "score": 65,
+      "service": "Roofing",
+      "status": "quoted",
+      "tier": "warm"
+    },
+    {
+      "area": "Other",
+      "name": "Sample D",
+      "quoteMax": 3351,
+      "quoteMin": 2753,
+      "score": 35,
+      "service": "Concrete",
+      "status": "new",
+      "tier": "cold"
+    }
+  ],
+  "leadsByDay": [
+    {
+      "day": "Thu",
+      "leads": 2
+    },
+    {
+      "day": "Fri",
+      "leads": 3
+    },
+    {
+      "day": "Sat",
+      "leads": 5
+    },
+    {
+      "day": "Sun",
+      "leads": 4
+    },
+    {
+      "day": "Mon",
+      "leads": 3
+    },
+    {
+      "day": "Tue",
+      "leads": 2
+    },
+    {
+      "day": "Wed",
+      "leads": 4
+    }
+  ],
+  "outbox": [
+    {
+      "count": 6,
+      "status": "draft",
+      "type": "owner_alert"
+    },
+    {
+      "count": 11,
+      "status": "draft",
+      "type": "followup_draft"
+    },
+    {
+      "count": 23,
+      "status": "placeholder",
+      "type": "sheets_mirror"
+    }
+  ],
+  "quotesByService": [
+    {
+      "quotes": 9,
+      "service": "Flooring",
+      "value": 21400
+    },
+    {
+      "quotes": 6,
+      "service": "Painting",
+      "value": 6800
+    },
+    {
+      "quotes": 5,
+      "service": "Roofing",
+      "value": 14250
+    },
+    {
+      "quotes": 3,
+      "service": "Concrete",
+      "value": 5760
+    }
+  ],
+  "seo": {
+    "label": "Real audit of builder's own live site howmanytobuy.com (seo_audit.py, 31 Dec 2026)",
+    "score": 92,
+    "checksPass": 10,
+    "checksWarn": 2,
+    "checksFail": 0,
+    "topFix": "Shorten title (66 chars) and meta description (212 chars)",
+    "note": "Tracking + fixes only. No ranking guarantee."
+  }
+}

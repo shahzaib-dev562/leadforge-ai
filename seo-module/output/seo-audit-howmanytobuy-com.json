@@ -1,0 +1,80 @@
+{
+  "url": "https://howmanytobuy.com/",
+  "audited_at": "2026-12-31T09:47:26+00:00",
+  "score": 92,
+  "checks": [
+    {
+      "check": "HTTP status",
+      "status": "pass",
+      "evidence": "status 200",
+      "fix": ""
+    },
+    {
+      "check": "Title tag",
+      "status": "warn",
+      "evidence": "\"How Many Do I Need to Buy? DIY Material Calculators | HowManyToBuy\" (66 chars)",
+      "fix": "Keep 15-65 chars, main keyword first."
+    },
+    {
+      "check": "Meta description",
+      "status": "warn",
+      "evidence": "212 chars: \"Free DIY material calculators that end in a shopping list: how many bags, boxes and boards to buy, the cheapest mix of p\"",
+      "fix": "Write 70-165 chars with a reason to click."
+    },
+    {
+      "check": "H1 heading",
+      "status": "pass",
+      "evidence": "1 H1: \"How many do Ineed to buy?\"",
+      "fix": ""
+    },
+    {
+      "check": "Canonical",
+      "status": "pass",
+      "evidence": "https://howmanytobuy.com/",
+      "fix": ""
+    },
+    {
+      "check": "Schema (JSON-LD)",
+      "status": "pass",
+      "evidence": "2 JSON-LD block(s)",
+      "fix": ""
+    },
+    {
+      "check": "Open Graph",
+      "status": "pass",
+      "evidence": "How Many Do I Need to Buy? DIY Material Calculators",
+      "fix": ""
+    },
+    {
+      "check": "Internal links",
+      "status": "pass",
+      "evidence": "23 internal, 0 external",
+      "fix": ""
+    },
+    {
+      "check": "Image alt text",
+      "status": "pass",
+      "evidence": "5 images, 0 without alt",
+      "fix": ""
+    },
+    {
+      "check": "Page weight (HTML)",
+      "status": "pass",
+      "evidence": "113.9 KB HTML",
+      "fix": ""
+    },
+    {
+      "check": "robots.txt",
+      "status": "pass",
+      "evidence": "/robots.txt status 200; sitemap line present",
+      "fix": ""
+    },
+    {
+      "check": "sitemap.xml",
+      "status": "pass",
+      "evidence": "/sitemap.xml status 200",
+      "fix": ""
+    }
+  ],
+  "note": "Tracking + fixes only. No ranking guarantee."
+}

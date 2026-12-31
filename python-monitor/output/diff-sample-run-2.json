@@ -1,0 +1,55 @@
+[
+  {
+    "run_id": "sample-run-2",
+    "competitor": "Rival Floors Co (fictional)",
+    "item": "Deck building",
+    "price": 14.0,
+    "currency": "USD",
+    "rating": 4.9,
+    "source_url": "sample-pages/rival-flooring-run2.html",
+    "captured_at": "2026-12-31T09:47:22+00:00",
+    "change": "new item",
+    "old_price": null,
+    "change_pct": null
+  },
+  {
+    "run_id": "sample-run-2",
+    "competitor": "Rival Floors Co (fictional)",
+    "item": "Flooring installation",
+    "price": 6.53,
+    "currency": "USD",
+    "rating": 4.6,
+    "source_url": "sample-pages/rival-flooring-run2.html",
+    "captured_at": "2026-12-31T09:47:22+00:00",
+    "change": "price change",
+    "old_price": 7.1,
+    "change_pct": -8.0
+  },
+  {
+    "run_id": "sample-run-2",
+    "competitor": "Rival Floors Co (fictional)",
+    "item": "Roofing",
+    "price": 5.45,
+    "currency": "USD",
+    "rating": 4.8,
+    "source_url": "sample-pages/rival-flooring-run2.html",
+    "captured_at": "2026-12-31T09:47:22+00:00",
+    "change": "price change",
+    "old_price": 5.2,
+    "change_pct": 4.8
+  },
+  {
+    "run_id": "sample-run-2",
+    "competitor": "Rival Floors Co (fictional)",
+    "item": "Roofing",
+    "price": 5.45,
+    "currency": "USD",
+    "rating": 4.8,
+    "source_url": "sample-pages/rival-flooring-run2.html",
+    "captured_at": "2026-12-31T09:47:22+00:00",
+    "change": "rating change",
+    "old_price": 5.2,
+    "change_pct": null,
+    "old_rating": 4.7
+  }
+]
