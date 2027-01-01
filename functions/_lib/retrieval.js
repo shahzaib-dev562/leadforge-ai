@@ -2,7 +2,10 @@
 // Vectorize/embeddings are an optional upgrade, never a dependency.
 import { KB_CHUNKS } from "./kb-data.js";
 
-const STOP = new Set("the a an is are do you i me my we our for of to in on and or how much what when can it".split(" "));
+// English + Roman Urdu filler, so "Kitna deposit dena hoga?" counts as the
+// one content word it is, while "weather today" stays two content words.
+const STOP = new Set(("the a an is are do you i me my we our for of to in on and or how much what when can it give tell please " +
+  "kya aap hai hain mein kaam karte kitna kitne dena hoga batao milega sakta kar do ho ga gi ge mujhe apni").split(" "));
 const tokens = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
 
 export function retrieve(query, topN = 3, chunks = KB_CHUNKS) {
@@ -12,12 +15,15 @@ export function retrieve(query, topN = 3, chunks = KB_CHUNKS) {
     const head = new Set(tokens(c.heading));
     const body = new Set(tokens(c.content));
     let score = 0;
-    for (const w of q) {
-      if (kw.has(w)) score += 3;
-      if (head.has(w)) score += 2;
-      if (body.has(w)) score += 1;
+    let matched = 0;
+    for (const w of new Set(q)) {
+      let hit = false;
+      if (kw.has(w)) { score += 3; hit = true; }
+      if (head.has(w)) { score += 2; hit = true; }
+      if (body.has(w)) { score += 1; hit = true; }
+      if (hit) matched++;
     }
-    return { chunk: c, score };
+    return { chunk: c, score, matched };
   }).filter((s) => s.score > 0).sort((a, b) => b.score - a.score);
   return scored.slice(0, topN);
 }
@@ -34,7 +40,12 @@ export function retrievalAnswer(query) {
   }
   const hits = retrieve(query, 3);
   const top = hits[0];
-  if (!top || top.score < 3) {
+  // Confidence needs real evidence, not one shared word: a single keyword
+  // hit (e.g. "weather" in a roofing-delay chunk, "match" in a price-match
+  // chunk) must hand off instead of answering an unrelated question.
+  const qTokens = new Set(tokens(query)).size;
+  const confident = top && top.score >= 6 && (top.matched >= 2 || top.matched === qTokens);
+  if (!confident) {
     return {
       confident: false,
       hits,
@@ -42,7 +53,7 @@ export function retrievalAnswer(query) {
       citations: [],
     };
   }
-  const used = hits.filter((h) => h.score >= Math.max(3, top.score - 2)).slice(0, 2);
+  const used = hits.filter((h, i) => i === 0 || h.score >= Math.max(6, top.score - 2)).slice(0, 2);
   return {
     confident: true,
     hits,
