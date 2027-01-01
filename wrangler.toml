@@ -1,19 +1,8 @@
-# LeadForge AI — Cloudflare Pages project (static + Pages Functions)
-# Shahzaib: replace database_id after creating D1, or bind D1 in the
-# Cloudflare dashboard (Pages project → Settings → Bindings → D1, name: DB).
-name = "leadforge-ai"
+name = "leadforge-ai-live"
 pages_build_output_dir = "."
 compatibility_date = "2026-12-31"
 
-# Uncomment after creating the D1 database named "leadforge":
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "leadforge"
-# database_id = "PASTE-YOUR-D1-ID-HERE"
-
-# Secrets (paste yourself in dashboard → Settings → Variables and Secrets,
-# NEVER in chat or in this file):
-#   GEMINI_API_KEY      (optional — without it chatbot is retrieval-only)
-#   GEMINI_MODEL        (optional, e.g. a free Flash model from AI Studio)
-#   SHEETS_WEBHOOK_URL  (optional Apps Script web app URL)
-#   SHEETS_TOKEN        (optional shared token for Apps Script)
+[[d1_databases]]
+binding = "DB"
+database_name = "leadforge-db"
+database_id = "65163fdb-0a72-4456-92d4-ca53c36e0159"
